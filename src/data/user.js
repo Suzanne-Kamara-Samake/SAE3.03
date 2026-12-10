@@ -1,5 +1,7 @@
 // src/lib/user.js
 import { ProgressStorage } from "../data/progressStorage.js";
+import acData from "./data.json";
+import userData from "./user.json";
 
 export const User = {
   data: null,
@@ -10,8 +12,7 @@ export const User = {
     if (this.acDataMap) return this.acDataMap;
     
     try {
-      const response = await fetch('/src/data/data.json');
-      const dataJson = await response.json();
+      const dataJson = acData;
       this.acDataMap = {};
       
       // Construire le map AC -> { libelle, competence, color, level }
@@ -42,8 +43,7 @@ export const User = {
   // Charger l'utilisateur depuis user.json et localStorage
   async load() {
     // 1. Charger user.json ET localStorage
-    const response = await fetch('/src/data/user.json');
-    const fileData = await response.json();
+    const fileData = userData;
     const storageData = ProgressStorage.load();
     
     // 2. Prioriser localStorage (plus à jour), sinon user.json, sinon par défaut
